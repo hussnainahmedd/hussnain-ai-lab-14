@@ -1,0 +1,18 @@
+CS344L AI Lab - Week 14 (Machine Learning)
+Text Answers
+
+Setup (STEPS.txt): project opened as the folder C:\Lab14_Data in PyCharm, virtualenv created, packages installed with pip install numpy pandas scikit-learn. first_try.py printed (150, 5), the first 5 rows, 50/50/50 class counts and Test accuracy 1.0, so the setup is correct.
+
+Task 1 - Datasets: iris.csv has 150 rows and 4 features (3 balanced classes). wine.csv has 178 rows and 13 features (59/71/48). cancer.csv has 569 rows and 30 features (357 benign, 212 malignant). No dataset has missing values. In every file the last column "target" is the class and all other columns are features.
+
+Task 2 - Iris: KNN with k=5, 70/30 stratified split. Test accuracy 1.0 - all 45 test flowers classified correctly, so the confusion matrix is purely diagonal. Iris is an easy dataset because the petal measurements separate the species well.
+
+Task 3 - Wine and scaling: KNN without scaling scored 0.7222, with StandardScaler 0.963. KNN measures distance, and proline (278-1680) and magnesium (70-162) are so much larger than hue (0.48-1.71) that they dominate the distance and the small features are ignored. Scaling puts every feature on the same scale, so all of them count.
+
+Task 4 - Cancer model comparison: Logistic Regression (scaled) was best at 0.9532 accuracy, KNN 0.9415, Decision Tree 0.9064. For cancer, accuracy alone is not enough: malignant recall matters most, because a false negative means a real cancer is missed. The best model caught 60 of 64 malignant cases (recall 0.9375) and missed 4.
+
+Task 5 - Choosing k: 5-fold cross-validation on wine.csv gave the best mean accuracy at k=7 (0.9665). Cross-validation is more reliable than one train/test split because every row is tested once, so the choice of k does not depend on one lucky split. The final k=7 model scored 0.963 on the test set.
+
+Why stratify=y: it keeps the class proportions the same in train and test, which matters when classes are unequal, like cancer.csv.
+Why random_state=0: the split is the same on every run, so results can be reproduced.
+Why a pipeline: the scaler is fitted only on the training data and then applied to the test data, so no information leaks from the test set.
